@@ -37,6 +37,9 @@ typedef struct ns_allocation_callbacks
     void  (* onFree   )(void* p, void* pUserData);
 } ns_allocation_callbacks;
 
+NS_API ns_allocation_callbacks ns_allocation_callbacks_init_default(void);
+NS_API ns_allocation_callbacks ns_allocation_callbacks_init_copy(const ns_allocation_callbacks* pAllocationCallbacks);
+
 NS_API void* ns_malloc(size_t sz, const ns_allocation_callbacks* pAllocationCallbacks);
 NS_API void* ns_calloc(size_t sz, const ns_allocation_callbacks* pAllocationCallbacks);
 NS_API void* ns_realloc(void* p, size_t sz, const ns_allocation_callbacks* pAllocationCallbacks);
